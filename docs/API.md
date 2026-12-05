@@ -535,5 +535,5 @@ LlamaHome's API is designed to provide a robust, scalable, and secure interface 
 
 1. [API Examples](docs/Examples.md)
 2. [Integration Guide](docs/Integration.md)
-3. [Security Guide](docs/Security.md)
+3. [Security Guide](SECURITY.md)
 4. [Monitoring Guide](docs/Monitoring.md)

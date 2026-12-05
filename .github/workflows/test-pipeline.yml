@@ -14,12 +14,19 @@ permissions:
 on:
   push:
     branches: [ main, develop ]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE*']
   pull_request:
     branches: [ main, develop ]
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE*']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       PYTHONPATH: ${{ github.workspace }}
       COVERAGE_FILE: coverage.xml
@@ -63,6 +70,7 @@ jobs:
 
   distributed-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: test
     env:
       PYTHONPATH: ${{ github.workspace }}

@@ -1,179 +1,73 @@
-# Llama Home
+# LlamaHome
 
-A comprehensive training and inference pipeline for LLM models, featuring efficient resource management, advanced monitoring, and enterprise-grade security features.
+A Python project for training, serving and monitoring Hugging Face language models on your own hardware: a training pipeline with resource and cache management, an inference module, a FastAPI service, a command-line interface and a PyQt6 GUI. It is written for people who want to experiment with local model training and inference.
 
-<div align="center">
+## Status
 
-[![Python Version](https://img.shields.io/badge/python-3.11-blue.svg)](https://python.org)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Code Style](https://img.shields.io/badge/code%20style-black-black.svg)](https://github.com/psf/black)
-[![Security](https://img.shields.io/badge/security-bandit-yellow.svg)](https://github.com/PyCQA/bandit)
+LlamaHome is alpha (`Development Status :: 3 - Alpha`, version 0.1.0) and has not been updated since January 2025. It is a work in progress, not a working product:
 
-</div>
+- The code is mid-refactor. Several modules import names that do not exist, for example `src/training/__init__.py` imports `ResourceMonitor` from `src/training/resources.py`, which defines `ResourceManager`, and `src/interfaces/cli.py` imports config classes that `src.training` does not export. Importing the training package or starting the CLI is therefore expected to fail until those are reconciled.
+- `scripts/run.py` imports `src.core.pipeline`, which is not in the repository.
+- `make setup` copies `config/training_config.toml.example` and `config/models.json.example`, which are not in the repository.
+- The REST API in `src/interfaces/api.py` has no authentication and allows any CORS origin. Do not expose it on a network.
+- Most of the files in `docs/` describe the intended design and were not checked against the code.
 
-## 🌟 Features
+## Requirements
 
-- 🚀 **High-Performance Training**
+- Python 3.11 (`requires-python >=3.11`; `docs/Setup.md` says 3.13 is not supported)
+- PyTorch 2 and the other dependencies in `pyproject.toml`; a CUDA GPU is optional
+- Linux, macOS or Windows (`docs/Setup.md` recommends WSL2 on Windows)
 
-  - Distributed training with efficient resource utilization
-  - Dynamic batch sizing and gradient accumulation
-  - Mixed-precision training with automatic optimization
-  - H2O integration for enhanced performance
+## Install
 
-- 📊 **Advanced Monitoring**
-
-  - Real-time metrics tracking and visualization
-  - Custom metric definitions and aggregations
-  - Performance profiling and bottleneck detection
-  - Resource utilization monitoring
-
-- 💾 **Smart Resource Management**
-
-  - Multi-tier caching system with configurable policies
-  - Memory-efficient data processing with streaming
-  - Automatic resource scaling and optimization
-  - Checkpoint management with safetensors support
-
-- 🔒 **Enterprise Security**
-
-  - Role-based access control
-  - Secure token management
-  - Automated security scanning
-  - Comprehensive audit logging
-
-- 🛠️ **Developer Experience**
-  - Clean, modular architecture
-  - Comprehensive documentation
-  - Extensive test coverage
-  - CI/CD integration
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Python 3.11+
-- CUDA 11.7+ (for GPU support)
-- 16GB+ RAM
-- 50GB+ storage
-
-### Installation
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/zachshallbetter/LlamaHome.git
-   cd LlamaHome
-   ```
-
-2. **Set up your environment:**
-
-   ```bash
-   # Create and activate virtual environment
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-   # Install dependencies
-   pip install -r requirements.txt
-   ```
-
-3. **Configure your environment:**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your settings
-   ```
-
-## 📚 Documentation
-
-Our comprehensive documentation covers everything you need:
-
-### Getting Started
-
-- [🏗️ Architecture Overview](docs/Architecture.md)
-- [⚙️ Setup Guide](docs/Setup.md)
-- [🔧 Configuration Guide](docs/Config.md)
-
-### Core Functionality
-
-- [🎯 Training Guide](docs/Training.md)
-- [🔮 Inference Guide](docs/Inference.md)
-- [📡 API Reference](docs/API.md)
-
-### Advanced Topics
-
-- [⚡ Performance Tuning](docs/Performance.md)
-- [🔒 Security Guide](docs/Security.md)
-- [🐛 Troubleshooting](docs/Troubleshooting.md)
-
-## 💻 Example Usage
-
-```python
-from llamahome.training import TrainingPipeline, CheckpointManager, MonitorManager
-from llamahome.config import Config
-
-# Initialize configuration
-config = Config.from_env()
-
-# Set up training components
-pipeline = TrainingPipeline(config)
-checkpoint_mgr = CheckpointManager(config)
-monitor = MonitorManager(config)
-
-# Configure training
-pipeline.configure(
-    model_name="llama3.3",
-    batch_size=32,
-    gradient_accumulation=4,
-    mixed_precision="fp16"
-)
-
-# Train model
-results = pipeline.train(
-    train_dataset=train_data,
-    val_dataset=val_data,
-    epochs=10,
-    checkpoint_manager=checkpoint_mgr,
-    monitor=monitor
-)
-
-# Save and analyze results
-checkpoint_mgr.save_best(results)
-monitor.generate_report()
-```
-
-## 🧪 Testing
-
-We maintain comprehensive test coverage:
+There is no `requirements.txt`; dependencies are in `pyproject.toml`.
 
 ```bash
-# Run all tests
-make test
+git clone https://github.com/zachshallbetter/LlamaHome.git
+cd LlamaHome
+python3.11 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"          # or ".[test]" for just the test tools
+cp .env.example .env             # model cache, logging and resource limits
+```
 
-# Run specific test suites
-make test-unit
+Run everything from the repository root: the code imports itself as `src.*`, so it is not importable as a `llamahome` package after installing. Settings live in `config/*.toml`, described in [docs/Config.md](docs/Config.md).
+
+## What is in the repository
+
+| Path | Contents |
+| --- | --- |
+| `src/core/` | Configuration, attention modules, model management, resource and cache handling, logging |
+| `src/training/` | Training pipeline, distributed training, checkpoints, optimization, monitoring |
+| `src/inference/` | Inference pipeline, streaming output, manager |
+| `src/data/` | Data storage, validation, conversion and analysis |
+| `src/interfaces/` | Click CLI, FastAPI app (`/`, `/health`, `/predict`, `/train`, `/models`, `/config`) and GUI |
+| `config/` | TOML settings and their schemas |
+| `examples/` | Training, inference and resource-monitoring scripts |
+| `tests/` | Pytest suites |
+
+## Tests
+
+```bash
+make test-unit              # pytest tests/ -m "not integration and not performance and not specialized"
 make test-integration
-make test-performance
-
-# Run with coverage report
 make test-coverage
 ```
 
-## 🤝 Contributing
+The Makefile targets expect the `.venv` created above. The tests have not been run against the current code.
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+## Documentation
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Run tests (`make test`)
-4. Commit your changes (`git commit -m 'feat: add amazing feature'`)
-5. Push to the branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
+- [Architecture](docs/Architecture.md), [Setup](docs/Setup.md), [Configuration](docs/Config.md)
+- [Training](docs/Training.md), [Inference](docs/Inference.md), [API](docs/API.md)
+- [Performance](docs/Performance.md), [Security](docs/SECURITY.md), [Troubleshooting](docs/Troubleshooting.md)
+- [Style guide](docs/Style.md), which also sets the Markdown rules enforced by `.trunk/configs/.markdownlint.yaml`
+- [Changelog](CHANGELOG.md), [Contributors](CONTRIBUTORS.md)
 
-## 📄 License
+## Contributing
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Open an issue or a pull request on GitHub. Follow [docs/Style.md](docs/Style.md) and run `make lint` first. Commit messages use conventional prefixes such as `feat:` and `docs:`. See the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## 🙏 Acknowledgments
+## License
 
-- Built with [PyTorch](https://pytorch.org/) and [Transformers](https://huggingface.co/docs/transformers/index)
-- Inspired by best practices in ML engineering
-- Thanks to all our [contributors](CONTRIBUTORS.md)
+MIT. See [LICENSE](LICENSE).

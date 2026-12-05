@@ -104,7 +104,7 @@ Special recognition for exceptional contributions:
 
 ### How to Contribute
 
-1. Read our [Contributing Guide](CONTRIBUTING.md)
+1. Read our [Contributing Guide](README.md#contributing)
 2. Follow our [Code of Conduct](CODE_OF_CONDUCT.md)
 3. Pick an issue to work on
 4. Submit your contribution
@@ -197,7 +197,7 @@ Special recognition for exceptional contributions:
 
 ### Getting Help
 
-- Read our [Contributing Guide](CONTRIBUTING.md)
+- Read our [Contributing Guide](README.md#contributing)
 - Join our community channels
 - Ask questions in issues
 - Reach out to maintainers
@@ -229,6 +229,6 @@ We would like to thank everyone who has contributed to making this project bette
 
 ---
 
-Want to contribute? Check our [Contributing Guide](CONTRIBUTING.md) to get started!
+Want to contribute? Check our [Contributing Guide](README.md#contributing) to get started!
 
 [This list is automatically updated by our bot. If you've contributed and don't see your name, please let us know!]
