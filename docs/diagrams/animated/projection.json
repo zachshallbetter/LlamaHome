@@ -1,0 +1,12 @@
+{
+  "extractor": "python-dependencies",
+  "id": "python-dependencies",
+  "presentation": {
+    "versionAttributes": [
+      "version",
+      "resolved"
+    ]
+  },
+  "renderer": "dependencies",
+  "title": "LlamaHome Python dependencies"
+}
