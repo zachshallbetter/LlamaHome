@@ -18,6 +18,17 @@ LlamaHome is alpha (`Development Status :: 3 - Alpha`, version 0.1.0) and has no
 - PyTorch 2 and the other dependencies in `pyproject.toml`; a CUDA GPU is optional
 - Linux, macOS or Windows (`docs/Setup.md` recommends WSL2 on Windows)
 
+### Apple Silicon and Linux dependencies
+
+LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
+  <img alt="LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux." src="docs/diagrams/animated/change-dark.png">
+</picture>
+
+[Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
+
 ## Install
 
 There is no `requirements.txt`; dependencies are in `pyproject.toml`.
@@ -47,6 +58,11 @@ Run everything from the repository root: the code imports itself as `src.*`, so 
 | `tests/` | Pytest suites |
 
 ## Tests
+
+[![LlamaHome workflow showing distributed tests waiting on the main test job](docs/diagrams/test-pipeline/overview-dark.png)](docs/diagrams/test-pipeline/overview-dark.png)
+
+The distributed tests run after the main test job.
+[Source revision and refresh command](docs/diagrams/test-pipeline/README.md) · [GitHub Next Projections](https://github.com/githubnext/projections).
 
 ```bash
 make test-unit              # pytest tests/ -m "not integration and not performance and not specialized"
