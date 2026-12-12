@@ -18,6 +18,17 @@ LlamaHome is alpha (`Development Status :: 3 - Alpha`, version 0.1.0) and has no
 - PyTorch 2 and the other dependencies in `pyproject.toml`; a CUDA GPU is optional
 - Linux, macOS or Windows (`docs/Setup.md` recommends WSL2 on Windows)
 
+### Apple Silicon and Linux dependencies
+
+LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
+  <img alt="LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux." src="docs/diagrams/animated/change-dark.png">
+</picture>
+
+[Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
+
 ## Install
 
 There is no `requirements.txt`; dependencies are in `pyproject.toml`.
@@ -60,17 +71,6 @@ make test-coverage
 ```
 
 The Makefile targets expect the `.venv` created above. The tests have not been run against the current code.
-
-## Python dependency change
-
-LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux.
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
-  <img alt="LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux." src="docs/diagrams/animated/change-dark.png">
-</picture>
-
-[Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
 
 ## Documentation
 
