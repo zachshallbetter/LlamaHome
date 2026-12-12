@@ -48,6 +48,11 @@ Run everything from the repository root: the code imports itself as `src.*`, so 
 
 ## Tests
 
+[![LlamaHome workflow showing distributed tests waiting on the main test job](docs/diagrams/test-pipeline/overview-dark.png)](docs/diagrams/test-pipeline/overview-dark.png)
+
+The distributed tests run after the main test job.
+[Source revision and refresh command](docs/diagrams/test-pipeline/README.md) · [GitHub Next Projections](https://github.com/githubnext/projections).
+
 ```bash
 make test-unit              # pytest tests/ -m "not integration and not performance and not specialized"
 make test-integration

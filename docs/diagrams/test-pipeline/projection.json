@@ -1,0 +1,9 @@
+{
+  "id": "test-pipeline",
+  "title": "LlamaHome test pipeline",
+  "renderer": "github-actions",
+  "extractor": "github-actions-jobs",
+  "inputs": {
+    "workflowPath": ".github/workflows/test-pipeline.yml"
+  }
+}
