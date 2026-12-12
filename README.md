@@ -48,6 +48,10 @@ Run everything from the repository root: the code imports itself as `src.*`, so 
 
 ## Tests
 
+[![LlamaHome test jobs and the prerequisites of the distributed test suite.](docs/diagrams/test-pipeline-dark.png)](docs/diagrams/test-pipeline-dark.png)
+
+Generated with [GitHub Next’s Projections](https://github.com/githubnext/projections) from [test-pipeline.yml](https://github.com/zachshallbetter/LlamaHome/blob/589b8f96bb289d9e65554734374c3544d8dfbe0e/.github/workflows/test-pipeline.yml) at `589b8f96`. Refresh locally with `./docs/diagrams/refresh.sh <git-revision>` and update the source link to that revision.
+
 ```bash
 make test-unit              # pytest tests/ -m "not integration and not performance and not specialized"
 make test-integration
