@@ -1,6 +1,9 @@
 # LlamaHome
 
-A Python project for training, serving and monitoring Hugging Face language models on your own hardware: a training pipeline with resource and cache management, an inference module, a FastAPI service, a command-line interface and a PyQt6 GUI. It is written for people who want to experiment with local model training and inference.
+**A Python project for training, serving and monitoring Hugging Face language models on your own hardware: a training pipeline with resource and cache management, an inference module, a FastAPI service, a command-line interface and a PyQt6 GUI.** It is written for people who want to experiment with local model training and inference.
+
+[![CI](https://github.com/zachshallbetter/LlamaHome/actions/workflows/test-pipeline.yml/badge.svg)](https://github.com/zachshallbetter/LlamaHome/actions/workflows/test-pipeline.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ## Status
 
@@ -23,8 +26,8 @@ LlamaHome is alpha (`Development Status :: 3 - Alpha`, version 0.1.0) and has no
 LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark.png">
-  <img alt="LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux." src="docs/diagrams/animated/change-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/diagrams/animated/still-dark-fitted.png">
+  <img alt="LlamaHome adds a PyTorch requirement for Apple Silicon and narrows FlashAttention support to Linux." src="docs/diagrams/animated/change-dark-fitted.png">
 </picture>
 
 [Still image](docs/diagrams/animated/still-dark.png) · [Source comparison and replay](docs/diagrams/animated/README.md) · [GitHub Next’s Projections](https://github.com/githubnext/projections)
@@ -59,7 +62,7 @@ Run everything from the repository root: the code imports itself as `src.*`, so 
 
 ## Tests
 
-[![LlamaHome workflow showing distributed tests waiting on the main test job](docs/diagrams/test-pipeline/overview-dark.png)](docs/diagrams/test-pipeline/overview-dark.png)
+<a href="docs/diagrams/test-pipeline/overview-dark.png"><img width="720" src="docs/diagrams/test-pipeline/overview-dark.png" alt="LlamaHome workflow showing distributed tests waiting on the main test job"></a>
 
 The distributed tests run after the main test job.
 [Source revision and refresh command](docs/diagrams/test-pipeline/README.md) · [GitHub Next Projections](https://github.com/githubnext/projections).
